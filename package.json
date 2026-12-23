@@ -8,7 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
-    "dev:all": "npm --prefix server run dev & VITE_API_URL=${VITE_API_URL:-http://localhost:3003} vite; kill $!",
+    "dev:all": "npm --prefix server run dev & vite; kill $!",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --dir src",
     "build": "tsc --noEmit && vite build",
