@@ -56,7 +56,7 @@ describe('path guard', () => {
   )
 
   it('recognises secret files', () => {
-    const secrets = ['.env', '.ENV.production', 'a.key', 'data.db', 'data.db-wal', 'id_rsa', '.npmrc', 'credentials.json']
+    const secrets = ['.env', '.ENV.production', 'a.key', 'data.db', 'data.db-wal', 'id_rsa', '.npmrc', 'credentials.json', '.vapid-keys.json']
     expect(secrets.filter((name) => !isSecretFile(name))).toEqual([])
     expect(['env.ts', 'keys.ts', 'db.ts', 'credentials.ts'].filter(isSecretFile)).toEqual([])
   })
