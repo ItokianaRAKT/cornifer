@@ -8,6 +8,7 @@
   },
   "scripts": {
     "dev": "vite",
+    "dev:all": "npm --prefix server run dev & vite; kill $!",
     "typecheck": "tsc --noEmit",
     "test": "vitest run --dir src",
     "build": "tsc --noEmit && vite build",
