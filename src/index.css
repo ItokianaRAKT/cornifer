@@ -1,0 +1,30 @@
+@import 'tailwindcss';
+@import '@fontsource-variable/inter';
+
+@theme {
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --color-canvas: #f4f6f9;
+  --color-panel: #ffffff;
+  --color-line: #cbd5e1;
+  --color-ink: #0b0f19;
+  --color-muted: #475569;
+  --color-cobalt: #0369a1;
+  --color-cyan: #0284c7;
+  --color-pale: #e0f2fe;
+  --color-warn: #a16207;
+  --color-warn-line: #d97706;
+  --color-warn-pale: #fefce8;
+}
+
+@layer base {
+  body {
+    @apply bg-canvas text-ink font-sans antialiased;
+  }
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-cyan);
+    outline-offset: 2px;
+  }
+}
