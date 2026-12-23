@@ -23,7 +23,7 @@ const IGNORED_DIRS = new Set([
 ])
 
 const SECRET_FILE =
-  /^\.env|^\.(npmrc|netrc|pgpass|git-credentials)$|^id_(rsa|dsa|ecdsa|ed25519)|^credentials(\.(json|ya?ml))?$|\.(pem|key|p12|pfx|jks|keystore|db|db-\w+|sqlite3?|sqlite3?-\w+)$/i
+  /^\.env|^\.(npmrc|netrc|pgpass|git-credentials)$|^id_(rsa|dsa|ecdsa|ed25519)|^credentials$|(secret|credential|vapid|private-?key|service-?account).*\.(json|ya?ml|toml|ini|conf|txt)$|\.(pem|key|p12|pfx|jks|keystore|db|db-\w+|sqlite3?|sqlite3?-\w+)$/i
 
 export const isIgnoredDir = (name: string) => IGNORED_DIRS.has(name.toLowerCase())
 export const isSecretFile = (name: string) => SECRET_FILE.test(name)
