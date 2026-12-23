@@ -1,12 +1,21 @@
 # Cornifer
 
-Cornifer dessine la carte d'un dépôt TypeScript/JavaScript : ses modules rangés par couche, leurs imports, et ce qui cloche (fichiers orphelins, cycles, fichiers trop longs). Tout reste en local et en lecture seule.
+Cornifer draws the map of a TypeScript/JavaScript repository: its modules arranged by layer, their imports, and what looks wrong (orphan files, cycles, overly long files). Everything stays local and read-only. The interface is in French.
 
-![Carte de démonstration](docs/screenshot.png)
+![Demo map](docs/screenshot.png)
 
-## Démarrer
+## Part of the Hallownest Toolset
 
-Node.js 22.13 ou plus.
+This project is part of a personal suite of focused developer and productivity tools inspired by characters from *Hollow Knight*:
+
+- **[Sentinel](https://github.com/ItokianaRAKT/sentinel)** *(Hornet Sentinel)* — Semantic pre-commit guard and context recap CLI for Git repositories.
+- **[Sly](https://github.com/ItokianaRAKT/sly)** *(The Great Nailsage)* — Daily opportunity hunter and AI-filtered tracker for remote jobs, internships, and grants.
+- **[Nailsmith](https://github.com/ItokianaRAKT/nailsmith)** *(The Nailsmith)* — Bilingual tailored resume builder that selects your best projects and exports crisp A4 PDFs.
+- **Cornifer** *(The Cartographer)* — Read-only codebase cartographer with orthogonal dependency graphs and synchronized file tree inspection.
+
+## Getting started
+
+Requires Node.js 22.13 or later.
 
 ```bash
 npm install
@@ -14,46 +23,46 @@ npm --prefix server install
 npm run dev:all
 ```
 
-Ouvrez http://localhost:5173, choisissez un projet voisin, puis « Scanner le dossier ». Le serveur écoute sur http://localhost:3003. S'il est éteint, l'interface affiche une carte de démonstration.
+Open http://localhost:5173, choose a neighbouring project, then click "Scanner le dossier" (scan the folder). The server listens on http://localhost:3003. If it is not running, the interface shows a demo map.
 
-## Utiliser la carte
+## Using the map
 
-- **Déplacer, zoomer :** glisser le fond, molette ou pincement. « Tout afficher » recadre.
-- **Sélectionner :** cliquer sur une carte ouvre et surligne le fichier dans l'arborescence ; cliquer sur un fichier centre sa carte.
-- **Filtrer :** avec un module sélectionné, ne garde que ses dépendances directes ; sinon, ne garde que les anomalies. Les indicateurs de « Santé du code » filtrent par type.
+- **Pan and zoom:** drag the background, use the wheel or pinch. "Tout afficher" (show all) fits the map to the view.
+- **Select:** clicking a card opens and highlights the file in the tree; clicking a file centres its card.
+- **Filter:** with a module selected, keeps only its direct dependencies; otherwise, keeps only the anomalies. The "Santé du code" (code health) indicators filter by type.
 
 ## Configuration
 
-| Variable | Fichier | Défaut |
+| Variable | File | Default |
 | --- | --- | --- |
 | `VITE_API_URL` | `.env` | `http://localhost:3003` |
 | `PORT` | `server/.env` | `3003` |
-| `ALLOWED_PROJECTS_ROOT` | `server/.env` | dossier parent de `cornifer/` |
+| `ALLOWED_PROJECTS_ROOT` | `server/.env` | parent folder of `cornifer/` |
 | `CORS_ORIGIN` | `server/.env` | `http://localhost:5173` |
 
 ## API
 
-| Route | Rôle |
+| Route | Purpose |
 | --- | --- |
-| `GET /api/projects` | Projets détectés sous la racine autorisée |
-| `POST /api/scan` `{ "path": "…" }` | Graphe complet : `nodes`, `edges`, `tree`, `health` (30 scans par minute) |
-| `GET /api/file-preview?project=…&path=…` | 80 premières lignes d'un fichier |
+| `GET /api/projects` | Projects detected under the allowed root |
+| `POST /api/scan` `{ "path": "…" }` | Full graph: `nodes`, `edges`, `tree`, `health` (30 scans per minute) |
+| `GET /api/file-preview?project=…&path=…` | First 80 lines of a file |
 
-## Sécurité
+## Security
 
-- Le code scanné est lu et analysé, jamais exécuté ni modifié.
-- `server/src/security/path-guard.ts` résout les liens symboliques et refuse tout chemin hors de la racine, les dossiers système et les fichiers sensibles (`.env*`, clés, bases de données, identifiants). Le parcours ne suit aucun lien symbolique.
-- Les fichiers sensibles sont reconnus à leur nom : un secret écrit dans un fichier ordinaire reste visible dans l'aperçu.
-- Le serveur n'écoute que sur `127.0.0.1`, n'accepte qu'une origine CORS et refuse les en-têtes `Host` étrangers.
+- Scanned code is read and parsed, never executed or modified.
+- `server/src/security/path-guard.ts` resolves symbolic links and refuses any path outside the root, system folders and sensitive files (`.env*`, keys, databases, credentials). The file walk follows no symbolic links.
+- Sensitive files are recognised by name: a secret written in an ordinary file remains visible in the preview.
+- The server only listens on `127.0.0.1`, accepts a single CORS origin and refuses foreign `Host` headers.
 
-## Limites
+## Limits
 
-- 1 500 fichiers par projet ; au-delà, la carte est partielle et l'interface le signale. Les fichiers de plus de 1 Mo ne sont pas analysés.
-- L'alias `@/` est cherché dans `src/` puis à la racine de chaque dossier parent. Les autres alias de `tsconfig.json` et les imports entre paquets d'un monorepo ne sont pas suivis.
-- Un `import type` compte comme une dépendance, y compris dans les cycles.
-- Les points d'entrée, les tests et les fichiers de configuration ne sont jamais signalés orphelins. Un script lancé seulement par `package.json` peut l'être à tort.
+- 1,500 files per project; beyond that, the map is partial and the interface says so. Files over 1 MB are not analysed.
+- The `@/` alias is looked up in `src/`, then at the root of each parent folder. Other `tsconfig.json` aliases and imports between monorepo packages are not followed.
+- An `import type` counts as a dependency, including in cycles.
+- Entry points, tests and configuration files are never reported as orphans. A script launched only from `package.json` may be, wrongly.
 
-## Vérifier
+## Checks
 
 ```bash
 npm run typecheck && npm test && npm run build
