@@ -2,7 +2,7 @@
 
 Cornifer draws the map of a TypeScript/JavaScript repository: its modules arranged by layer, their imports, and what looks wrong (orphan files, cycles, overly long files). Everything stays local and read-only. The interface is in French.
 
-![Demo map](docs/screenshot.png)
+![Cornifer's map of its own repository: layers and imports in the centre, code health on the left, file tree on the right](docs/screenshot.png)
 
 ## Part of the Hallownest Toolset
 
